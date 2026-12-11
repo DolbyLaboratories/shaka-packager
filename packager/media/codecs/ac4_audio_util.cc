@@ -492,7 +492,7 @@ bool ExtractAc4Data(const std::vector<uint8_t>& ac4_data,
                                        &dolby_atmos_indicator)) {
           return false;
         }
-        if (dolby_atmos_indicator) {
+        if (dolby_atmos_indicator && !*dolby_ajoc_indicator) {
           *dolby_cbi_indicator = true;
         }
         // For AC4 stream with multiple presentations, only store the channel mask
